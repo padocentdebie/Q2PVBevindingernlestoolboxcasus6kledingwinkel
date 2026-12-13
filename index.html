@@ -70,16 +70,13 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
 #rij button{flex:0 0 auto;height:48px;padding:0 14px;font-weight:700;border-radius:12px;border:1px solid #000;background:linear-gradient(180deg,#39434d,#1b2127);color:#cfe9d8;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 #rij button:active{transform:translateY(2px);}
 .btn-pv{background:linear-gradient(180deg,#2196f3,#1565c0) !important;color:#fff !important;border-color:#0d47a1 !important;}
+.btn-pv:disabled{opacity: 0.5; cursor: not-allowed; background: #30363d !important; border-color: #000 !important; color: #8b949e !important;}
 .btn-backup{background:linear-gradient(180deg,#ff9800,#e65100) !important;color:#fff !important;border-color:#bf360c !important;}
-
-/* ============ PV MODAL (360) ============ */
 #pvModal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:flex;flex-direction:column;}
-/* Tabs voor de 2 locaties */
 .pv-tabs{display:flex;background:#0d1114;border-bottom:1px solid #30363d;}
 .pv-tabs button{flex:1;padding:14px 10px;background:transparent;border:none;color:#8b949e;font-weight:700;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;}
 .pv-tabs button.active{color:#2196f3;border-bottom-color:#2196f3;background:rgba(33,150,243,0.1);}
 .pv-tabs button:disabled{opacity:0.3;cursor:not-allowed;}
-
 #panorama{flex:1;width:100%;min-height:0;}
 .pv-controls{background:#12161a;padding:14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #30363d;}
 .pv-controls label{font-size:12px;color:#8b949e;text-transform:uppercase;font-weight:700;}
@@ -133,13 +130,12 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
       <button id="ptt">🎙 HOUD INGEDRUKT OM TE ZENDEN</button>
       <div id="rij">
         <button id="btnBackup" class="btn-backup" title="Koppeltje aanvragen via porto">🚓 Koppeltje</button>
-        <button id="btnPV" class="btn-pv" title="Open 360 foto & PV">📄 PV / 360</button>
+        <button id="btnPV" class="btn-pv" title="Open 360 foto & PV" disabled>📄 PV / 360</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- PV MODAL -->
 <div id="pvModal" hidden>
   <div class="pv-tabs">
     <button id="btnSceneWinkel" class="active">🏪 Winkel Interieur</button>
@@ -195,6 +191,8 @@ let localStream = null;
 let pttCalls = [];
 let pttActief = false;
 let audioEls = new Map();
+let ocMsg1Received = false;
+let imageUnlocked = false;
 const zenders = new Set();
 const getPath = sub => `simulatie/${myKlas}/${sub}`;
 
@@ -308,20 +306,20 @@ function startSimulatie(){
     const state = snapshot.val();
     if (!state) return;
 
-    // Fase 1: Altijd tonen als het er nog niet is
+    // Fase 1
     if (!document.getElementById('oc-msg-1')){
       addMsg('OC', OC_MSG_1, 'oc');
       document.getElementById('log').lastElementChild.id = 'oc-msg-1';
       spreekPortoBericht(OC_MSG_1, 'OC');
+      ocMsg1Received = true;
     }
     
-    // Fase 2: Busje
+    // Fase 2
     if (state.phase >= 2 && !document.getElementById('oc-msg-2')){
       addMsg('OC', OC_MSG_2, 'oc');
       document.getElementById('log').lastElementChild.id = 'oc-msg-2';
       spreekPortoBericht(OC_MSG_2, 'OC');
       
-      // Activeer de knop voor de 360 foto van de bus!
       el.btnBackup.style.display = 'flex';
       el.btnSceneBus.disabled = false;
       el.btnSceneBus.style.opacity = '1';
@@ -435,6 +433,14 @@ function onHubData(d){
 function startPTT(){
   if (pttActief) return;
   if (!localStream){ addSys('Geen microfoon beschikbaar'); return; }
+  
+  // Ontgrendel de 360 foto's bij het eerste porto-antwoord
+  if (ocMsg1Received && !imageUnlocked) {
+    imageUnlocked = true;
+    el.btnPV.disabled = false;
+    addSys('Je hebt gereageerd via de porto. De 360 foto van de winkel is nu beschikbaar.');
+  }
+
   pttActief = true; el.ptt.classList.add('actief'); toonPTT('JIJ', true);
   speelPortoRuis(0.08, 0.07);
   if (isHub) hubBroadcast({ type:'ptt', from:myName, on:true });
@@ -511,7 +517,7 @@ function vraagBackup(){
 function switchScene(type) {
   if (!panoViewer) return;
   if (type === 'winkel') {
-    panoViewer.setPanorama('nope kleding winkel.jpeg');
+    panoViewer.setPanorama('kledingwinkel.jpeg');
     el.btnSceneWinkel.classList.add('active');
     el.btnSceneBus.classList.remove('active');
   } else if (type === 'bus') {
