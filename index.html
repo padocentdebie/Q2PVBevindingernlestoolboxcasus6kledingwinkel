@@ -71,7 +71,15 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
 #rij button:active{transform:translateY(2px);}
 .btn-pv{background:linear-gradient(180deg,#2196f3,#1565c0) !important;color:#fff !important;border-color:#0d47a1 !important;}
 .btn-backup{background:linear-gradient(180deg,#ff9800,#e65100) !important;color:#fff !important;border-color:#bf360c !important;}
+
+/* ============ PV MODAL (360) ============ */
 #pvModal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:flex;flex-direction:column;}
+/* Tabs voor de 2 locaties */
+.pv-tabs{display:flex;background:#0d1114;border-bottom:1px solid #30363d;}
+.pv-tabs button{flex:1;padding:14px 10px;background:transparent;border:none;color:#8b949e;font-weight:700;font-size:13px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;}
+.pv-tabs button.active{color:#2196f3;border-bottom-color:#2196f3;background:rgba(33,150,243,0.1);}
+.pv-tabs button:disabled{opacity:0.3;cursor:not-allowed;}
+
 #panorama{flex:1;width:100%;min-height:0;}
 .pv-controls{background:#12161a;padding:14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #30363d;}
 .pv-controls label{font-size:12px;color:#8b949e;text-transform:uppercase;font-weight:700;}
@@ -131,7 +139,12 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
   </div>
 </div>
 
+<!-- PV MODAL -->
 <div id="pvModal" hidden>
+  <div class="pv-tabs">
+    <button id="btnSceneWinkel" class="active">🏪 Winkel Interieur</button>
+    <button id="btnSceneBus" disabled>🚐 Witte Bus</button>
+  </div>
   <div id="panorama"></div>
   <div class="pv-controls">
     <label>PV Bevindingen / Signalementen</label>
@@ -167,7 +180,8 @@ const el = {
   setup: $('#setup'), app: $('#app'), klas: $('#klas'), naam: $('#naam'), verbind: $('#verbind'),
   kanaalLabel: $('#kanaalLabel'), status: $('#status'), leden: $('#leden'), reset: $('#reset'),
   zender: $('#zender'), log: $('#log'), ptt: $('#ptt'), btnBackup: $('#btnBackup'), btnPV: $('#btnPV'),
-  pvModal: $('#pvModal'), pvInput: $('#pvInput'), btnClosePV: $('#btnClosePV'), btnSavePV: $('#btnSavePV')
+  pvModal: $('#pvModal'), pvInput: $('#pvInput'), btnClosePV: $('#btnClosePV'), btnSavePV: $('#btnSavePV'),
+  btnSceneWinkel: $('#btnSceneWinkel'), btnSceneBus: $('#btnSceneBus')
 };
 
 let peer = null;
@@ -188,14 +202,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 // ==================== AUDIO: PORTO-RUIS ====================
 let audioCtx = null;
-
 function initAudio(){
-  if (!audioCtx){
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
+  if (!audioCtx){ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
-
 function speelPortoRuis(duration = 0.15, volume = 0.15){
   if (!audioCtx) return;
   const now = audioCtx.currentTime;
@@ -203,26 +213,16 @@ function speelPortoRuis(duration = 0.15, volume = 0.15){
   const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < bufferSize; i++){
-    // Ruis met een natuurlijke "krakende" decay
     const decay = Math.pow(1 - i / bufferSize, 1.4);
     data[i] = (Math.random() * 2 - 1) * decay * 0.75;
   }
-  const source = audioCtx.createBufferSource();
-  source.buffer = buffer;
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.value = 1800;
-  filter.Q.value = 0.7;
+  const source = audioCtx.createBufferSource(); source.buffer = buffer;
+  const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 1800; filter.Q.value = 0.7;
   const gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(volume, now + 0.015);
-  gain.gain.setValueAtTime(volume, now + duration * 0.55);
-  gain.gain.linearRampToValueAtTime(0, now + duration);
-  source.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioCtx.destination);
-  source.start(now);
-  source.stop(now + duration);
+  gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+  gain.gain.setValueAtTime(volume, now + duration * 0.55); gain.gain.linearRampToValueAtTime(0, now + duration);
+  source.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+  source.start(now); source.stop(now + duration);
 }
 
 // ==================== AUDIO: TTS (MANNENSTEM) ====================
@@ -238,7 +238,6 @@ function kiesMannenStem(){
   }
   return nl[0] || stemmen[0] || null;
 }
-
 if ('speechSynthesis' in window){
   speechSynthesis.getVoices();
   speechSynthesis.onvoiceschanged = () => { kiesMannenStem(); };
@@ -246,46 +245,38 @@ if ('speechSynthesis' in window){
 
 const ttsQueue = [];
 let ttsSpeaking = false;
-
 function spreekPortoBericht(tekst, vanNaam){
   if (!('speechSynthesis' in window)) return;
   ttsQueue.push({ tekst, vanNaam });
   if (!ttsSpeaking) verwerkTTSQueue();
 }
-
 function verwerkTTSQueue(){
   if (ttsQueue.length === 0){ ttsSpeaking = false; return; }
   ttsSpeaking = true;
   const { tekst, vanNaam } = ttsQueue.shift();
 
-  toonPTT(vanNaam, true);         // zendbalk toont "OC zendt uit"
-  speelPortoRuis(0.18, 0.18);     // squelch open
+  toonPTT(vanNaam, true);
+  speelPortoRuis(0.18, 0.18);
 
   setTimeout(() => {
     const u = new SpeechSynthesisUtterance(tekst);
     u.lang = 'nl-NL';
-    const stem = kiesMannenStem();
-    if (stem) u.voice = stem;
-    u.pitch  = 0.55;              // diepe mannenstem
-    u.rate   = 1.05;
-    u.volume = 1.0;
+    const stem = kiesMannenStem(); if (stem) u.voice = stem;
+    u.pitch = 0.55; u.rate = 1.05; u.volume = 1.0;
 
     const volgende = () => {
-      speelPortoRuis(0.22, 0.15); // squelch dicht
+      speelPortoRuis(0.22, 0.15);
       toonPTT(vanNaam, false);
       setTimeout(verwerkTTSQueue, 450);
     };
-    u.onend   = volgende;
-    u.onerror = volgende;
-
+    u.onend = volgende; u.onerror = volgende;
     speechSynthesis.speak(u);
   }, 200);
 }
 
 // ==================== HELPERS ====================
 function addSys(t){
-  const d = document.createElement('div');
-  d.className = 'sys'; d.textContent = '— ' + t;
+  const d = document.createElement('div'); d.className = 'sys'; d.textContent = '— ' + t;
   el.log.appendChild(d); el.log.scrollTop = el.log.scrollHeight;
 }
 function addMsg(from, text, type){
@@ -317,18 +308,23 @@ function startSimulatie(){
     const state = snapshot.val();
     if (!state) return;
 
-    // Beginsel altijd tonen (ook bij late joiner)
+    // Fase 1: Altijd tonen als het er nog niet is
     if (!document.getElementById('oc-msg-1')){
       addMsg('OC', OC_MSG_1, 'oc');
       document.getElementById('log').lastElementChild.id = 'oc-msg-1';
       spreekPortoBericht(OC_MSG_1, 'OC');
     }
-    // Fase 2
+    
+    // Fase 2: Busje
     if (state.phase >= 2 && !document.getElementById('oc-msg-2')){
       addMsg('OC', OC_MSG_2, 'oc');
       document.getElementById('log').lastElementChild.id = 'oc-msg-2';
       spreekPortoBericht(OC_MSG_2, 'OC');
+      
+      // Activeer de knop voor de 360 foto van de bus!
       el.btnBackup.style.display = 'flex';
+      el.btnSceneBus.disabled = false;
+      el.btnSceneBus.style.opacity = '1';
     }
   });
 }
@@ -346,25 +342,23 @@ function luisterPV(){
   });
 }
 
-// ==================== VERBINDEN (PORTO) ====================
+// ==================== VERBINDEN ====================
 async function verbind(){
   myKlas = el.klas.value;
   myName = (el.naam.value.trim() || 'Eenheid').slice(0, 16);
   if (!myName){ alert('Vul een roepnummer in'); return; }
 
   el.verbind.disabled = true;
-  initAudio(); // AudioContext starten binnen user-gesture
+  initAudio();
 
   if (!localStream && navigator.mediaDevices?.getUserMedia){
-    try {
-      localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
-    } catch(e){ addSys('⚠️ Geen microfoon — alleen tekst'); }
+    try { localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true } }); }
+    catch(e){ addSys('⚠️ Geen microfoon — alleen tekst'); }
   }
 
   el.setup.hidden = true; el.app.hidden = false;
   el.kanaalLabel.textContent = 'Kanaal 1 · ' + myKlas;
 
-  // Firebase init
   const stateRef = ref(db, getPath('state'));
   const snapshot = await new Promise(resolve => onValue(stateRef, resolve, { onlyOnce: true }));
   if (!snapshot.exists()) set(stateRef, { phase: 1, time: serverTimestamp() });
@@ -419,10 +413,7 @@ function startAlsClient(hubId){
 }
 
 function hubBroadcast(obj, excludeId){
-  for (const [id, c] of clientConns){
-    if (id === excludeId) continue;
-    try { if (c.open) c.send(obj); } catch(e){}
-  }
+  for (const [id, c] of clientConns){ if (id === excludeId) continue; try { if (c.open) c.send(obj); } catch(e){} }
 }
 function broadcastPeers(){
   const lijst = [{ id: myId, name: myName, hub: true }];
@@ -445,7 +436,7 @@ function startPTT(){
   if (pttActief) return;
   if (!localStream){ addSys('Geen microfoon beschikbaar'); return; }
   pttActief = true; el.ptt.classList.add('actief'); toonPTT('JIJ', true);
-  speelPortoRuis(0.08, 0.07); // klik aan
+  speelPortoRuis(0.08, 0.07);
   if (isHub) hubBroadcast({ type:'ptt', from:myName, on:true });
   else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:true });
   for (const p of peersInKanaal){
@@ -455,7 +446,7 @@ function startPTT(){
 function stopPTT(){
   if (!pttActief) return;
   pttActief = false; el.ptt.classList.remove('actief'); toonPTT('JIJ', false);
-  speelPortoRuis(0.08, 0.07); // klik uit
+  speelPortoRuis(0.08, 0.07);
   if (isHub) hubBroadcast({ type:'ptt', from:myName, on:false });
   else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:false });
   pttCalls.forEach(c => { try { c.close(); } catch(e){} }); pttCalls = [];
@@ -516,6 +507,20 @@ function vraagBackup(){
   openPV();
 }
 
+// ==================== SCENE SWITCHING ====================
+function switchScene(type) {
+  if (!panoViewer) return;
+  if (type === 'winkel') {
+    panoViewer.setPanorama('nope kleding winkel.jpeg');
+    el.btnSceneWinkel.classList.add('active');
+    el.btnSceneBus.classList.remove('active');
+  } else if (type === 'bus') {
+    panoViewer.setPanorama('wittebus.jpeg');
+    el.btnSceneBus.classList.add('active');
+    el.btnSceneWinkel.classList.remove('active');
+  }
+}
+
 // ==================== UI BINDING ====================
 el.verbind.addEventListener('click', verbind);
 el.reset.addEventListener('click', () => { cleanup(); el.app.hidden = true; el.setup.hidden = false; el.verbind.disabled = false; setStatus('—', 'dim'); });
@@ -525,11 +530,16 @@ document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat 
 document.addEventListener('keyup', e => { if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); stopPTT(); } });
 window.addEventListener('blur', stopPTT);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPTT(); });
+
 el.btnPV.addEventListener('click', openPV);
 el.btnClosePV.addEventListener('click', () => { el.pvModal.hidden = true; });
 el.btnSavePV.addEventListener('click', savePV);
 el.btnBackup.addEventListener('click', vraagBackup);
 el.btnBackup.style.display = 'none';
+
+// Tab switching events
+el.btnSceneWinkel.addEventListener('click', () => switchScene('winkel'));
+el.btnSceneBus.addEventListener('click', () => switchScene('bus'));
 </script>
 </body>
 </html>
