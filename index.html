@@ -4,42 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>PORTO — Lessimulator Recherche</title>
-<!-- Pannellum CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
 <style>
-/* ============ BASIS ============ */
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
 html,body{height:100%}
-
-:root{
-  --lcd:#8dffab;
-  --lcd-mid:#4f8f63;
-  --lcd-dim:#2f5d41;
-  --rood:#e5484d;
-  --groen:#30c463;
-}
-
-body{
-  margin:0;display:flex;align-items:center;justify-content:center;
+:root{--lcd:#8dffab;--lcd-mid:#4f8f63;--lcd-dim:#2f5d41;--rood:#e5484d;--groen:#30c463;}
+body{margin:0;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% -20%, #1b242d 0%, #07090b 62%) fixed, #07090b;
   color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;
-}
-
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
 button,input,select,textarea{font:inherit}
-
-/* ============ BEHUIZING ============ */
-.device{
-  position:relative;width:100%;max-width:430px;height:100dvh;max-height:940px;
+.device{position:relative;width:100%;max-width:430px;height:100dvh;max-height:940px;
   display:flex;flex-direction:column;
   background:linear-gradient(165deg,#2e343b 0%,#1a1f24 22%,#12161a 60%,#0b0e11 100%);
   border:2px solid #38414a;border-radius:28px;
   box-shadow:0 24px 50px -12px #000,0 0 0 1px #05070a,inset 0 1px 0 #525d68,inset 0 -2px 6px #000;
-  overflow:hidden;
-}
+  overflow:hidden;}
 @media (min-width:520px){body{padding:16px}.device{height:calc(100dvh - 32px);border-radius:34px}}
-
 .topbezel{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px 16px 8px;}
 .grille{flex:1;height:18px;border-radius:9px;background-color:#080b0d;
   background-image:radial-gradient(circle, #39424b 1.15px, transparent 1.4px);background-size:7px 7px;
@@ -49,8 +31,6 @@ body:has(#status.groen) .lamp{background:#39d353;box-shadow:0 0 10px #39d353;}
 body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--rood);animation:lamp-puls .8s infinite;}
 @keyframes lamp-puls{50%{opacity:.2}}
 .antenne{flex:0 0 auto;width:12px;height:24px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#4a545e,#20262c);box-shadow:inset 0 1px 0 #6b7783;}
-
-/* ============ SETUP ============ */
 #setup{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:2px 18px 18px;overflow-y:auto;}
 #setup h1{margin:0;font-family:ui-monospace,monospace;font-size:26px;letter-spacing:12px;color:var(--lcd);text-shadow:0 0 14px rgba(141,255,171,.45);}
 #setup .sub{margin:-2px 0 8px;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lcd-mid);}
@@ -59,13 +39,10 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
 #setup select{cursor:pointer;}
 .primair{margin-top:8px;padding:16px;font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#04120a;border:1px solid #0a0d10;border-radius:14px;background:linear-gradient(180deg,#8dffab,#3fbf68 60%,#2e9c52);box-shadow:inset 0 1px 0 #c8ffd6, 0 4px 0 #14512b;cursor:pointer;}
 .primair:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #c8ffd6, 0 2px 0 #14512b;}
-
-/* ============ APP ============ */
 #app{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:0 14px 14px;}
 .scherm{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(180deg,#0f1a15,#0a1310 60%,#08100d);border:1px solid #05070a;box-shadow:inset 0 0 0 3px #0a0d10,inset 0 0 0 4px #2a3a30,inset 0 6px 26px rgba(0,0,0,.9),0 2px 0 #404a54;overflow:hidden;font-family:ui-monospace,monospace;color:var(--lcd);}
 .scherm::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%, rgba(141,255,171,.10), transparent 70%);}
 .scherm::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);opacity:.55;}
-
 .scherm-top{flex:0 0 auto;padding:8px 10px;border-bottom:1px solid rgba(141,255,171,.16);background:rgba(141,255,171,.04);display:flex;flex-direction:column;gap:3px;position:relative;z-index:1;}
 .rij1{display:flex;align-items:center;gap:8px}
 #kanaalLabel{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--lcd);}
@@ -73,35 +50,27 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
 #status.groen{color:#4ade80;} #status.rood{color:#ff6b6b;} #status.dim{color:#3d6b4e}
 #reset{padding:3px 7px;font-family:inherit;font-size:9px;font-weight:800;color:#7fd39a;background:rgba(141,255,171,.07);border:1px solid rgba(141,255,171,.3);border-radius:6px;cursor:pointer;}
 #leden{font-size:10px;color:var(--lcd-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-
 #zender{flex:0 0 auto;max-height:0;overflow:hidden;padding:0 10px;font-size:11px;font-weight:800;color:#ff9b9b;background:rgba(229,72,77,.10);transition:max-height .12s, padding .12s;position:relative;z-index:1;}
 #zender.actief{max-height:44px;padding:7px 10px;border-bottom:1px solid rgba(229,72,77,.4);animation:puls 1s infinite;}
 @keyframes puls{50%{background:rgba(229,72,77,.26)}}
-
 #log{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:#2a5a3a transparent;}
 #log::-webkit-scrollbar{width:6px} #log::-webkit-scrollbar-thumb{background:#2a5a3a;border-radius:3px}
-
 .msg{max-width:92%;align-self:flex-start;padding:6px 9px;font-size:13px;line-height:1.35;background:rgba(141,255,171,.06);border:1px solid rgba(141,255,171,.2);border-left:3px solid rgba(141,255,171,.55);border-radius:4px 10px 10px 4px;}
 .msg.oc-bericht{background:rgba(255,193,7,.1);border-color:rgba(255,193,7,.3);border-left-color:#ffc107;color:#ffe082;}
 .msg.pv-bericht{background:rgba(33,150,243,.1);border-color:rgba(33,150,243,.3);border-left-color:#2196f3;color:#90caf9;}
 .msg .meta{font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--lcd-mid);margin-bottom:2px;}
 .msg .tekst{white-space:pre-wrap;word-break:break-word;}
 .sys{align-self:center;text-align:center;font-size:10.5px;font-style:italic;color:var(--lcd-dim);padding:0 6px;}
-
-/* ============ ONDERKANT ============ */
 #balk{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;}
 #ptt{width:100%;height:76px;padding:0 10px;font-size:clamp(11px,3.4vw,14px);font-weight:900;color:#cfe9d8;border:1px solid #0a0d10;border-radius:18px;background:repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 2px, transparent 2px 7px),linear-gradient(180deg,#39434d,#1b2127 55%,#12171b);box-shadow:inset 0 1px 0 #5a6672,inset 0 -3px 8px #000,0 4px 0 #0a0d10;touch-action:none;user-select:none;cursor:pointer;transition:transform .06s, box-shadow .12s, background .12s;}
 #ptt.actief{color:#fff;background:repeating-linear-gradient(180deg, rgba(255,255,255,.06) 0 2px, transparent 2px 7px),linear-gradient(180deg,#e5484d,#a3242a 60%,#7d1a1f);box-shadow:inset 0 2px 10px rgba(0,0,0,.6),0 0 0 3px rgba(229,72,77,.25),0 0 26px rgba(229,72,77,.55);transform:translateY(2px);}
 #ptt:disabled{opacity:.4}
-
 #rij{display:flex;gap:8px;align-items:center;}
 #rij input{flex:1;min-width:0;height:48px;padding:0 14px;font-size:15px;color:#dbe6ef;background:#0d1114;border:1px solid #000;border-radius:12px;outline:none;box-shadow:inset 0 3px 8px #000;}
 #rij button{flex:0 0 auto;height:48px;padding:0 14px;font-weight:700;border-radius:12px;border:1px solid #000;background:linear-gradient(180deg,#39434d,#1b2127);color:#cfe9d8;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 #rij button:active{transform:translateY(2px);}
 .btn-pv{background:linear-gradient(180deg,#2196f3,#1565c0) !important;color:#fff !important;border-color:#0d47a1 !important;}
 .btn-backup{background:linear-gradient(180deg,#ff9800,#e65100) !important;color:#fff !important;border-color:#bf360c !important;}
-
-/* ============ PV MODAL (360) ============ */
 #pvModal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:flex;flex-direction:column;}
 #panorama{flex:1;width:100%;min-height:0;}
 .pv-controls{background:#12161a;padding:14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #30363d;}
@@ -122,34 +91,23 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
     <div class="antenne"></div>
   </div>
 
-  <!-- SETUP -->
   <div id="setup">
     <h1>PORTO</h1>
     <p class="sub">Lessimulator · Kledingwinkel</p>
-
     <label for="klas">NAVO Klasruimte</label>
     <select id="klas">
-      <option value="ALPHA">ALPHA</option>
-      <option value="BRAVO">BRAVO</option>
-      <option value="CHARLIE">CHARLIE</option>
-      <option value="DELTA">DELTA</option>
-      <option value="ECHO">ECHO</option>
-      <option value="FOXTROT">FOXTROT</option>
-      <option value="GOLF">GOLF</option>
-      <option value="HOTEL">HOTEL</option>
-      <option value="JULIETT">JULIETT</option>
-      <option value="KILO">KILO</option>
-      <option value="LIMA">LIMA</option>
-      <option value="MIKE">MIKE</option>
+      <option value="ALPHA">ALPHA</option><option value="BRAVO">BRAVO</option>
+      <option value="CHARLIE">CHARLIE</option><option value="DELTA">DELTA</option>
+      <option value="ECHO">ECHO</option><option value="FOXTROT">FOXTROT</option>
+      <option value="GOLF">GOLF</option><option value="HOTEL">HOTEL</option>
+      <option value="JULIETT">JULIETT</option><option value="KILO">KILO</option>
+      <option value="LIMA">LIMA</option><option value="MIKE">MIKE</option>
     </select>
-
     <label for="naam">Eigen Roepnummer</label>
     <input id="naam" placeholder="bijv. 3-11" maxlength="16" autocomplete="off" />
-
     <button id="verbind" class="primair">Inloggen op Kanaal 1</button>
   </div>
 
-  <!-- APP -->
   <div id="app" hidden>
     <div class="scherm">
       <div class="scherm-top">
@@ -163,7 +121,6 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
       <div id="zender"></div>
       <div id="log"></div>
     </div>
-
     <div id="balk">
       <button id="ptt">🎙 HOUD INGEDRUKT OM TE ZENDEN</button>
       <div id="rij">
@@ -174,7 +131,6 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
   </div>
 </div>
 
-<!-- PV MODAL -->
 <div id="pvModal" hidden>
   <div id="panorama"></div>
   <div class="pv-controls">
@@ -187,11 +143,9 @@ body:has(#zender.actief) .lamp{background:var(--rood);box-shadow:0 0 16px var(--
   </div>
 </div>
 
-<!-- Pannellum JS -->
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
-<!-- Firebase & Logic -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getDatabase, ref, set, push, onChildAdded, onValue, serverTimestamp, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
@@ -205,7 +159,6 @@ const firebaseConfig = {
   messagingSenderId: "499912834123",
   appId: "1:499912834123:web:3c84cbf4d5eb13131961ce"
 };
-
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
@@ -229,69 +182,153 @@ let pttCalls = [];
 let pttActief = false;
 let audioEls = new Map();
 const zenders = new Set();
-
-// Firebase Paths
-const getPath = (sub) => `simulatie/${myKlas}/${sub}`;
+const getPath = sub => `simulatie/${myKlas}/${sub}`;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function addSys(t){
-  const d = document.createElement('div');
-  d.className = 'sys';
-  d.textContent = '— ' + t;
-  el.log.appendChild(d);
-  el.log.scrollTop = el.log.scrollHeight;
+// ==================== AUDIO: PORTO-RUIS ====================
+let audioCtx = null;
+
+function initAudio(){
+  if (!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
+function speelPortoRuis(duration = 0.15, volume = 0.15){
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const bufferSize = Math.max(1, Math.floor(audioCtx.sampleRate * duration));
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++){
+    // Ruis met een natuurlijke "krakende" decay
+    const decay = Math.pow(1 - i / bufferSize, 1.4);
+    data[i] = (Math.random() * 2 - 1) * decay * 0.75;
+  }
+  const source = audioCtx.createBufferSource();
+  source.buffer = buffer;
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = 1800;
+  filter.Q.value = 0.7;
+  const gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(0, now);
+  gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+  gain.gain.setValueAtTime(volume, now + duration * 0.55);
+  gain.gain.linearRampToValueAtTime(0, now + duration);
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  source.start(now);
+  source.stop(now + duration);
+}
+
+// ==================== AUDIO: TTS (MANNENSTEM) ====================
+function kiesMannenStem(){
+  if (!('speechSynthesis' in window)) return null;
+  const stemmen = speechSynthesis.getVoices();
+  if (!stemmen.length) return null;
+  const nl = stemmen.filter(v => v.lang.toLowerCase().startsWith('nl'));
+  const kandidaten = ['xander','maarten','ruben','daniel','thomas','google nederlands','microsoft'];
+  for (const kand of kandidaten){
+    const gevonden = nl.find(v => v.name.toLowerCase().includes(kand));
+    if (gevonden) return gevonden;
+  }
+  return nl[0] || stemmen[0] || null;
+}
+
+if ('speechSynthesis' in window){
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => { kiesMannenStem(); };
+}
+
+const ttsQueue = [];
+let ttsSpeaking = false;
+
+function spreekPortoBericht(tekst, vanNaam){
+  if (!('speechSynthesis' in window)) return;
+  ttsQueue.push({ tekst, vanNaam });
+  if (!ttsSpeaking) verwerkTTSQueue();
+}
+
+function verwerkTTSQueue(){
+  if (ttsQueue.length === 0){ ttsSpeaking = false; return; }
+  ttsSpeaking = true;
+  const { tekst, vanNaam } = ttsQueue.shift();
+
+  toonPTT(vanNaam, true);         // zendbalk toont "OC zendt uit"
+  speelPortoRuis(0.18, 0.18);     // squelch open
+
+  setTimeout(() => {
+    const u = new SpeechSynthesisUtterance(tekst);
+    u.lang = 'nl-NL';
+    const stem = kiesMannenStem();
+    if (stem) u.voice = stem;
+    u.pitch  = 0.55;              // diepe mannenstem
+    u.rate   = 1.05;
+    u.volume = 1.0;
+
+    const volgende = () => {
+      speelPortoRuis(0.22, 0.15); // squelch dicht
+      toonPTT(vanNaam, false);
+      setTimeout(verwerkTTSQueue, 450);
+    };
+    u.onend   = volgende;
+    u.onerror = volgende;
+
+    speechSynthesis.speak(u);
+  }, 200);
+}
+
+// ==================== HELPERS ====================
+function addSys(t){
+  const d = document.createElement('div');
+  d.className = 'sys'; d.textContent = '— ' + t;
+  el.log.appendChild(d); el.log.scrollTop = el.log.scrollHeight;
+}
 function addMsg(from, text, type){
   const div = document.createElement('div');
   div.className = 'msg' + (type === 'oc' ? ' oc-bericht' : (type === 'pv' ? ' pv-bericht' : ''));
   const tijd = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
   div.innerHTML = `<div class="meta"><b>${esc(from)}</b> · ${tijd}</div><div class="tekst">${esc(text)}</div>`;
-  el.log.appendChild(div);
-  el.log.scrollTop = el.log.scrollHeight;
+  el.log.appendChild(div); el.log.scrollTop = el.log.scrollHeight;
 }
-
-function setStatus(txt, kleur){
-  el.status.textContent = txt;
-  el.status.className = 'status ' + (kleur || 'dim');
-}
-
+function setStatus(txt, kleur){ el.status.textContent = txt; el.status.className = 'status ' + (kleur || 'dim'); }
 function toonPTT(naam, aan){
   if (aan) zenders.add(naam); else zenders.delete(naam);
   if (zenders.size === 0){ el.zender.textContent = ''; el.zender.classList.remove('actief'); }
   else { el.zender.textContent = '🔴 ' + [...zenders].join(' · ') + ' zendt uit'; el.zender.classList.add('actief'); }
 }
-
 function updateLeden(){
   const lijst = peersInKanaal.map(p => p.name);
   if (isHub) lijst.unshift(myName + ' (R)');
   el.leden.textContent = lijst.length ? '👥 ' + lijst.join(', ') : '👥 alleen jij';
 }
 
-// ==========================================
-// SIMULATIE FLOW & FIREBASE INTEGRATIE
-// ==========================================
+// ==================== SIMULATIE FLOW ====================
+const OC_MSG_1 = 'Melding aan alle eenheden. Ga ter plaatse naar een kledingwinkel waar een inbraakalarm afgaat. Jullie hebben telefonisch contact met de eigenaar van de winkel. Hij is al op de hoogte gesteld van het alarm en komt naar de kledingwinkel toe. Hij geeft aan dat hij via zijn telefoon de beelden van de bewakingscamera’s bekeken heeft. Hij zag dat er drie personen in zijn winkel hadden ingebroken en veel waardevolle kleding gestolen hebben. Hij zag tevens dat er voor de deur van de winkel een grote witte bus stond waar de inbrekers de kleding in hebben gedaan en zijn weggereden.';
+const OC_MSG_2 = 'Willen jullie gaan naar de Leusderweg 112, te Amersfoort, daar rijdt een witte bus rijden die uit de richting komt van de pd, met drie personen voorin. Je besluit het busje een stopteken te geven. Samen met een andere eenheid die is aangesloten stoppen jullie de witte bus en spreken de bestuurder aan. Jullie zien naast de bestuurder nog twee andere personen in de bus. Je vraagt de bestuurder en de overige inzittenden te blijven zitten in het voertuig. Je schijnt met je zaklamp in het voertuig. Jullie zien grote stapels kleding liggen met de prijskaartjes er nog aan. De drie personen in de bus worden aangehouden.';
 
 function startSimulatie(){
   const stateRef = ref(db, getPath('state'));
   onValue(stateRef, (snapshot) => {
     const state = snapshot.val();
     if (!state) return;
-    
-    // Fase 1: Eerste melding (alleen als we net starten)
-    if (state.phase === 1 && !document.getElementById('oc-msg-1')){
-      const msgDiv = document.createElement('div');
-      msgDiv.id = 'oc-msg-1';
-      addMsg('OC', 'Melding aan alle eenheden. Ga ter plaatse naar een kledingwinkel waar een inbraakalarm afgaat. Jullie hebben telefonisch contact met de eigenaar van de winkel. Hij is al op de hoogte gesteld van het alarm en komt naar de kledingwinkel toe. Hij geeft aan dat hij via zijn telefoon de beelden van de bewakingscamera’s bekeken heeft. Hij zag dat er drie personen in zijn winkel hadden ingebroken en veel waardevolle kleding gestolen hebben. Hij zag tevens dat er voor de deur van de winkel een grote witte bus stond waar de inbrekers de kleding in hebben gedaan en zijn weggereden.', 'oc');
+
+    // Beginsel altijd tonen (ook bij late joiner)
+    if (!document.getElementById('oc-msg-1')){
+      addMsg('OC', OC_MSG_1, 'oc');
+      document.getElementById('log').lastElementChild.id = 'oc-msg-1';
+      spreekPortoBericht(OC_MSG_1, 'OC');
     }
-    
-    // Fase 2: Update over busje (wordt getriggerd door timer of PV)
-    if (state.phase === 2 && !document.getElementById('oc-msg-2')){
-      const msgDiv = document.createElement('div');
-      msgDiv.id = 'oc-msg-2';
-      addMsg('OC', 'Willen jullie gaan naar de Leusderweg 112, te Amersfoort, daar rijdt een witte bus rijden die uit de richting komt van de pd, met drie personen voorin. Je besluit het busje een stopteken te geven. Samen met een andere eenheid die is aangesloten stoppen jullie de witte bus en spreken de bestuurder aan. Jullie zien naast de bestuurder nog twee andere personen in de bus. Je vraagt de bestuurder en de overige inzittenden te blijven zitten in het voertuig. Je schijnt met je zaklamp in het voertuig. Jullie zien grote stapels kleding liggen met de prijskaartjes er nog aan. De drie personen in de bus worden aangehouden.', 'oc');
-      el.btnBackup.style.display = 'flex'; // Toon backup knop pas bij fase 2
+    // Fase 2
+    if (state.phase >= 2 && !document.getElementById('oc-msg-2')){
+      addMsg('OC', OC_MSG_2, 'oc');
+      document.getElementById('log').lastElementChild.id = 'oc-msg-2';
+      spreekPortoBericht(OC_MSG_2, 'OC');
+      el.btnBackup.style.display = 'flex';
     }
   });
 }
@@ -301,28 +338,22 @@ function triggerPhase2(){
   set(stateRef, { phase: 2, time: serverTimestamp() });
 }
 
-// Luister naar inkomende PV berichten van anderen
 function luisterPV(){
   const pvRef = ref(db, getPath('pv'));
   onChildAdded(pvRef, (snapshot) => {
     const data = snapshot.val();
-    // Toon PV van anderen als bericht in de livefeed (alleen als het niet de onze is, of wel, we updaten lokaal)
-    if (data.unit !== myName) {
-      addMsg(`PV ${data.unit}`, data.text, 'pv');
-    }
+    if (data.unit !== myName) addMsg(`PV ${data.unit}`, data.text, 'pv');
   });
 }
 
-// ==========================================
-// VERBINDEN & PORTO (PEERJS)
-// ==========================================
-
+// ==================== VERBINDEN (PORTO) ====================
 async function verbind(){
   myKlas = el.klas.value;
   myName = (el.naam.value.trim() || 'Eenheid').slice(0, 16);
   if (!myName){ alert('Vul een roepnummer in'); return; }
 
   el.verbind.disabled = true;
+  initAudio(); // AudioContext starten binnen user-gesture
 
   if (!localStream && navigator.mediaDevices?.getUserMedia){
     try {
@@ -330,22 +361,16 @@ async function verbind(){
     } catch(e){ addSys('⚠️ Geen microfoon — alleen tekst'); }
   }
 
-  el.setup.hidden = true;
-  el.app.hidden = false;
+  el.setup.hidden = true; el.app.hidden = false;
   el.kanaalLabel.textContent = 'Kanaal 1 · ' + myKlas;
-  
-  // Firebase init voor deze klas
+
+  // Firebase init
   const stateRef = ref(db, getPath('state'));
   const snapshot = await new Promise(resolve => onValue(stateRef, resolve, { onlyOnce: true }));
-  if (!snapshot.exists()) {
-    // Eerste persoon in de klas: start fase 1
-    set(stateRef, { phase: 1, time: serverTimestamp() });
-  }
-  
+  if (!snapshot.exists()) set(stateRef, { phase: 1, time: serverTimestamp() });
+
   startSimulatie();
   luisterPV();
-  
-  // Start PeerJS (Architectuur behouden)
   joinKanaal();
 }
 
@@ -353,22 +378,15 @@ function joinKanaal(){
   cleanup();
   const hubId = `porto-les-v1-${myKlas}-K1`;
   setStatus('verbinden…', 'dim');
-
   peer = new Peer(hubId, { debug: 0 });
-
   peer.on('open', id => {
     isHub = true; myId = id; setStatus('● REPEATER', 'groen');
     addSys('Je bent de repeater van Kanaal 1 (' + myKlas + ').');
     broadcastPeers();
   });
-
   peer.on('error', err => {
-    if (err.type === 'unavailable-id'){
-      try { peer.destroy(); } catch(e){}
-      startAlsClient(hubId);
-    }
+    if (err.type === 'unavailable-id'){ try { peer.destroy(); } catch(e){} startAlsClient(hubId); }
   });
-
   peer.on('connection', conn => {
     conn.on('open', () => {
       clientConns.set(conn.peer, conn);
@@ -376,12 +394,10 @@ function joinKanaal(){
       conn.on('close', () => {
         const nm = namen.get(conn.peer);
         clientConns.delete(conn.peer); namen.delete(conn.peer);
-        broadcastPeers();
-        if (nm) addSys(nm + ' is van het net afgegaan');
+        broadcastPeers(); if (nm) addSys(nm + ' is van het net afgegaan');
       });
     });
   });
-
   peer.on('call', onIncomingCall);
 }
 
@@ -390,9 +406,7 @@ function startAlsClient(hubId){
   peer.on('open', id => {
     myId = id;
     hubConn = peer.connect(hubId, { reliable: true });
-    
     setTimeout(() => { if (!hubConn || !hubConn.open) setStatus('geen repeater', 'rood'); }, 8000);
-
     hubConn.on('open', () => {
       isHub = false; setStatus('● AANGESLOTEN', 'groen');
       hubConn.send({ type:'join', name: myName });
@@ -410,46 +424,42 @@ function hubBroadcast(obj, excludeId){
     try { if (c.open) c.send(obj); } catch(e){}
   }
 }
-
 function broadcastPeers(){
   const lijst = [{ id: myId, name: myName, hub: true }];
   for (const id of clientConns.keys()) lijst.push({ id, name: namen.get(id) || 'Onbekend', hub: false });
   hubBroadcast({ type:'peers', peers: lijst });
-  peersInKanaal = lijst.filter(p => p.id !== myId);
-  updateLeden();
+  peersInKanaal = lijst.filter(p => p.id !== myId); updateLeden();
 }
-
 function onClientData(conn, d){
   const naam = namen.get(conn.peer) || 'Onbekend';
   if (d.type === 'join'){ namen.set(conn.peer, String(d.name || 'Onbekend').slice(0,16)); broadcastPeers(); addSys(d.name + ' is het net opgekomen'); }
   else if (d.type === 'ptt'){ toonPTT(naam, !!d.on); hubBroadcast({ type:'ptt', from:naam, on:!!d.on }); }
 }
-
 function onHubData(d){
   if (d.type === 'peers'){ peersInKanaal = d.peers.filter(p => p.id !== myId); updateLeden(); }
   else if (d.type === 'ptt'){ if (d.from === myName) return; toonPTT(d.from, !!d.on); }
 }
 
-// ==========================================
-// PTT & AUDIO
-// ==========================================
+// ==================== PTT ====================
 function startPTT(){
   if (pttActief) return;
   if (!localStream){ addSys('Geen microfoon beschikbaar'); return; }
   pttActief = true; el.ptt.classList.add('actief'); toonPTT('JIJ', true);
-  if (isHub) hubBroadcast({ type:'ptt', from:myName, on:true }); else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:true });
+  speelPortoRuis(0.08, 0.07); // klik aan
+  if (isHub) hubBroadcast({ type:'ptt', from:myName, on:true });
+  else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:true });
   for (const p of peersInKanaal){
     try { const call = peer.call(p.id, localStream); if (call){ call.on('error', () => {}); pttCalls.push(call); } } catch(e){}
   }
 }
-
 function stopPTT(){
   if (!pttActief) return;
   pttActief = false; el.ptt.classList.remove('actief'); toonPTT('JIJ', false);
-  if (isHub) hubBroadcast({ type:'ptt', from:myName, on:false }); else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:false });
+  speelPortoRuis(0.08, 0.07); // klik uit
+  if (isHub) hubBroadcast({ type:'ptt', from:myName, on:false });
+  else if (hubConn && hubConn.open) hubConn.send({ type:'ptt', on:false });
   pttCalls.forEach(c => { try { c.close(); } catch(e){} }); pttCalls = [];
 }
-
 function onIncomingCall(call){
   call.answer();
   call.on('stream', stream => {
@@ -459,7 +469,6 @@ function onIncomingCall(call){
   });
   call.on('close', () => { const a = audioEls.get(call.peer); if (a) a.srcObject = null; });
 }
-
 function cleanup(){
   stopPTT();
   if (hubConn){ try { hubConn.close(); } catch(e){} hubConn = null; }
@@ -471,99 +480,56 @@ function cleanup(){
   peersInKanaal = []; isHub = false; myId = '';
 }
 
-// ==========================================
-// PV MODAL & 360 VIEWER
-// ==========================================
+// ==================== PV MODAL & 360 ====================
 let panoViewer = null;
-
 function openPV(){
   el.pvModal.hidden = false;
-  
-  // Laad 360 foto (Zorg dat de bestandsnaam exact klopt)
   if (!panoViewer) {
     panoViewer = pannellum.viewer('panorama', {
       "type": "equirectangular",
-      "panorama": "kledingwinkel.jpeg", // Bestandsnaam zoals opgegeven
+      "panorama": "kledingwinkel.jpeg",
       "autoLoad": true,
       "showControls": false
     });
   }
-  
-  // Haal bestaande PV op uit Firebase
   const pvRef = ref(db, getPath(`pv/${myName}`));
-  onValue(pvRef, (snap) => {
-    if (snap.exists()) el.pvInput.value = snap.val().text;
-  }, { onlyOnce: true });
+  onValue(pvRef, (snap) => { if (snap.exists()) el.pvInput.value = snap.val().text; }, { onlyOnce: true });
 }
-
 function savePV(){
   const text = el.pvInput.value.trim();
   if (!text) return;
-  
-  // Sla op in Firebase (Zorgt voor geen storing in PeerJS)
-  set(ref(db, getPath(`pv/${myName}`)), {
-    unit: myName,
-    text: text,
-    time: serverTimestamp()
-  });
-  
-  // Toon in eigen livefeed
+  set(ref(db, getPath(`pv/${myName}`)), { unit: myName, text: text, time: serverTimestamp() });
   addMsg(`PV ${myName}`, text, 'pv');
-  
-  // Trigger fase 2 als dit de eerste PV is in de klas
   const stateRef = ref(db, getPath('state'));
-  onValue(stateRef, (snap) => {
-    if (snap.val()?.phase === 1) triggerPhase2();
-  }, { onlyOnce: true });
-  
+  onValue(stateRef, (snap) => { if (snap.val()?.phase === 1) triggerPhase2(); }, { onlyOnce: true });
   el.pvModal.hidden = true;
 }
-
-// Backup knop logica
 function vraagBackup(){
   const nu = new Date();
   const datum = nu.toLocaleDateString('nl-NL');
   const tijd = nu.toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
   const logText = `\n[Porto-contact koppeltje aangevraagd op ${datum} om ${tijd}]`;
-  
-  // Voeg toe aan PV veld
   el.pvInput.value += logText;
-  
-  // Update Firebase
   const text = el.pvInput.value.trim();
-  set(ref(db, getPath(`pv/${myName}`)), {
-    unit: myName,
-    text: text,
-    time: serverTimestamp()
-  });
-  
-  // Stuur bericht naar livefeed
+  set(ref(db, getPath(`pv/${myName}`)), { unit: myName, text: text, time: serverTimestamp() });
   addMsg('Systeem', `Koppeltje aangevraagd door ${myName} via porto.`, 'sys');
-  
-  // Open PV modal zodat ze het zien
   openPV();
 }
 
-// ==========================================
-// UI BINDING
-// ==========================================
+// ==================== UI BINDING ====================
 el.verbind.addEventListener('click', verbind);
 el.reset.addEventListener('click', () => { cleanup(); el.app.hidden = true; el.setup.hidden = false; el.verbind.disabled = false; setStatus('—', 'dim'); });
-
 el.ptt.addEventListener('pointerdown', e => { e.preventDefault(); startPTT(); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => el.ptt.addEventListener(ev, e => { e.preventDefault(); stopPTT(); }));
-
 document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); startPTT(); } });
 document.addEventListener('keyup', e => { if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); stopPTT(); } });
-
 window.addEventListener('blur', stopPTT);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopPTT(); });
-
 el.btnPV.addEventListener('click', openPV);
 el.btnClosePV.addEventListener('click', () => { el.pvModal.hidden = true; });
 el.btnSavePV.addEventListener('click', savePV);
 el.btnBackup.addEventListener('click', vraagBackup);
-el.btnBackup.style.display = 'none'; // Verberg tot fase 2
+el.btnBackup.style.display = 'none';
 </script>
 </body>
 </html>
